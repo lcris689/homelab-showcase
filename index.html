@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A sanitized, public explanation of Cristobal Lizarraga's private homelab architecture, security decisions, and verified milestones.">
+  <title>Homelab Showcase — Cristobal Lizarraga</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="#top">Homelab Showcase</a>
+    <nav aria-label="Page sections">
+      <a href="#architecture">Architecture</a>
+      <a href="#security">Security</a>
+      <a href="#milestones">Milestones</a>
+    </nav>
+    <span class="privacy-badge">Documentation only</span>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Private infrastructure · Public learning record</p>
+        <h1>A homelab designed to teach systems thinking without becoming a public service.</h1>
+      </div>
+      <p class="lede">This site explains the architecture, operational decisions, and verified milestones of a LAN-only learning environment. It intentionally contains no remote-access endpoint, credentials, private addresses, service links, or live telemetry.</p>
+    </section>
+
+    <section id="architecture" class="section dark-section" aria-labelledby="architecture-title">
+      <div class="section-heading">
+        <p class="eyebrow">Architecture</p>
+        <h2 id="architecture-title">Small, understandable layers</h2>
+        <p>Each layer has one clear responsibility, keeping failures diagnosable and limiting the effect of configuration mistakes.</p>
+      </div>
+      <ol class="architecture-flow" aria-label="Sanitized homelab architecture">
+        <li><span>01</span><strong>Small-form-factor host</strong><small>Dedicated compute</small></li>
+        <li><span>02</span><strong>Proxmox VE</strong><small>Virtualization boundary</small></li>
+        <li><span>03</span><strong>Debian guest</strong><small>Application host</small></li>
+        <li><span>04</span><strong>Docker Compose</strong><small>Isolated services</small></li>
+        <li><span>05</span><strong>Dedicated NAS</strong><small>Durable storage direction</small></li>
+      </ol>
+      <div class="decision-grid">
+        <article><p class="index">A</p><h3>Compute stays separate from storage</h3><p>The application host remains focused on virtual machines and containers while the NAS is staged for durable shared storage, snapshots, and backup workflows.</p></article>
+        <article><p class="index">B</p><h3>Useful without public exposure</h3><p>Household services remain available only on the trusted local network. Administrative tools require an authenticated operator path rather than direct Internet publishing.</p></article>
+        <article><p class="index">C</p><h3>Selective VPN routing</h3><p>Only the workload that requires outbound VPN routing shares the gateway namespace. Media playback and management services keep ordinary private networking.</p></article>
+      </div>
+    </section>
+
+    <section id="security" class="section security-section" aria-labelledby="security-title">
+      <div class="section-heading">
+        <p class="eyebrow">Security posture</p>
+        <h2 id="security-title">Private by design</h2>
+      </div>
+      <div class="principles">
+        <article><h3>No inbound public service</h3><p>The public artifact is static documentation. It does not proxy, embed, monitor, or connect to the homelab.</p></article>
+        <article><h3>Least-privilege data access</h3><p>The media server receives read-only access to shared media. Write responsibilities stay with the services that manage the library.</p></article>
+        <article><h3>No browser-delivered secrets</h3><p>Credentials, private keys, API tokens, internal addresses, device identifiers, and private logs are excluded from this repository.</p></article>
+        <article><h3>Evidence before claims</h3><p>Milestones are labeled verified only after observed behavior. Planned storage and backup work remains visibly separate.</p></article>
+      </div>
+    </section>
+
+    <section id="milestones" class="section milestones-section" aria-labelledby="milestones-title">
+      <div class="section-heading">
+        <p class="eyebrow">Verified milestones</p>
+        <h2 id="milestones-title">What the lab demonstrates</h2>
+      </div>
+      <ul class="milestone-list">
+        <li><span>Verified</span><strong>Proxmox virtualization with a dedicated Debian application guest</strong></li>
+        <li><span>Verified</span><strong>Docker Compose workloads with persistent host-managed configuration</strong></li>
+        <li><span>Verified</span><strong>LAN-only Jellyfin playback with read-only shared media</strong></li>
+        <li><span>Verified</span><strong>Selective WireGuard gateway isolation for one outbound workload</strong></li>
+        <li><span>In progress</span><strong>NAS integration, migration validation, and restore testing</strong></li>
+      </ul>
+    </section>
+
+    <section class="boundary" aria-labelledby="boundary-title">
+      <p class="eyebrow">Publication boundary</p>
+      <h2 id="boundary-title">The operational repository remains private.</h2>
+      <p>This public showcase contains only a sanitized architectural summary. Deployment files, operator commands, network identifiers, service endpoints, screenshots, and recovery notes stay in a separate private repository.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built and documented by Cristobal Lizarraga.</p>
+    <a href="https://cris-website-alpha.vercel.app/">Portfolio ↗</a>
+  </footer>
+</body>
+</html>
